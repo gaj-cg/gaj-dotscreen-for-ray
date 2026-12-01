@@ -14,7 +14,7 @@ Windows11 26H2 , MikuMikuDance Ver.9.32 , MikuMikuEffect Ver.0.37
 | --- | --- |
 | LED-Dot.pmx | 映像を映すスクリーン用のモデル |
 | material_LED-Dot.fx | LED-Dot.pmx 用のマテリアル |
-| DummyScreen-Dot.x | MikuMikuDanceのスクリーンキャプチャを受け取るモデル |
+| DummyScreen-Dot.x | MikuMikuDanceのスクリーンキャプチャを受け取るモデル。（DummyScreen.x との併用は出来ません。） |
 | DummyScreen-Dot.fx | DummyScreen-Dot.x 用のエフェクトファイル。自動で割り当てられます |
 | dot_screen_settings.fx | ユーザー設定用ファイル |
 | dot_screen_common.fx | 共通設定/関数 |
