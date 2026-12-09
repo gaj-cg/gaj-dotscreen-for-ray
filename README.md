@@ -3,7 +3,7 @@ gaj-dotscreen-for-ray は、ray-mmd 用のスクリーンキャプチャONで表
 ray-mmd ではスクリーンキャプチャを表示するのは Rectangle Light の LED Light と DummyScreen を使用します。gaj-dotscreen-for-ray では、それらの代わりに同梱のファイルを使用します。
 
 - サンプル画像　左：LED Light 表示。右：LED-Dot 表示。  
-![gaj-dotscreen サンプル画像](./images/dot_screen_for-ray-sample.png "gaj-dotscreen サンプル画像")
+![gaj-dotscreen サンプル画像](./images/gaj-dot_screen_for-ray-sample.png "gaj-dotscreen サンプル画像")
 
 ## 動作確認環境
 Windows11 26H2 , MikuMikuDance Ver.9.32 , MikuMikuEffect Ver.0.37
@@ -14,12 +14,15 @@ Windows11 26H2 , MikuMikuDance Ver.9.32 , MikuMikuEffect Ver.0.37
 | --- | --- |
 | LED-Dot.pmx | 映像を映すスクリーン用のモデル |
 | material_LED-Dot.fx | LED-Dot.pmx 用のマテリアル |
+| material_LED-Dot-woCTRL.fx | LED-Dot.pmx 以外に使用するマテリアル |
 | DummyScreen-Dot.x | MikuMikuDanceのスクリーンキャプチャを受け取るモデル。（DummyScreen.x との併用は出来ません。） |
 | DummyScreen-Dot.fx | DummyScreen-Dot.x 用のエフェクトファイル。自動で割り当てられます |
 | dot_screen_settings.fx | ユーザー設定用ファイル |
 | dot_screen_common.fx | 共通設定/関数 |
 | README.md | このファイル |
-| dot_screen_sample_image.png | サンプル画像 |
+| gaj-dotscreen-for-ray-sample.png | サンプル画像 |
+| gaj-dotscreen-for-ray-sample2.png | サンプル画像 |
+| gaj-dotscreen-for-ray-sample3.png | サンプル画像 |
 | LICENSE | ライセンスが記載されているテキストファイル |
 
 ## インストール
@@ -107,6 +110,23 @@ LED-Dot.pmx の大きさを調整します。
 マスクの黒部分のオフセット値を設定します。+のモーフ値を上げるとマスク部分が薄くなります。
 - BlackLevel+/-  
 スクリーンに表示される映像の黒レベルを調整します。black level+ 値を上げると真っ黒な画面でも明るくなり、ドットを認識することが出来ます。逆に値を下げると黒つぶれした画像になります。  
+
+## 付録
+### 複数の LED-Dot.pmx を使う場合
+LED-Dot.pmx を追加し、必要な３つのファイルの割り当てを行います。  
+設定は、ライトに関するもの（表情操作パネル 左上、表情操作パネル 右下）はそれぞれの LED-Dot.pmx で調整できます。  
+ドットマスクに関するもの（表情操作パネル 左下）は、全ての LED-Dot.pmx で共通の設定になるので、最後に追加した（描画順が最後の） LED-Dot.pmx で操作します。
+- サンプル画像　２つの LED-Dot.pmx に、それぞれ赤と青のライト設定。  
+![gaj-dotscreen サンプル画像2](./images/gaj-dotscreen-for-ray-sample2.png "gaj-dotscreen サンプル画像2")
+
+### LED-Dot.pmx 以外の場所に表示させる場合
+（ライトの機能は無く、マテリアルの１使用例として記載しています。）
+
+DummyScreen-Dot.x が追加されている状態で、任意の材質の MaterialMap タブに material_LED-Dot-woCTRL.fx を割り当てます。  
+MikuMikuDanceの背景メニューからONモード１を選択すると表示されます。ただし、ライトの機能は無く Emissive マテリアルとして表示されます。 LED-Dot.pmx を見えない位置に配置することで、ドットマスクに関するもの（表情操作パネル 左下）のモーフは使用できます。  
+表示の調整は material_LED-Dot-woCTRL.fx 内の Emissive 関連のパラメータで行います。  
+- サンプル画像　壁に material_LED-Dot-woCTRL.fx を設定。  
+![gaj-dotscreen サンプル画像3](./images/gaj-dotscreen-for-ray-sample3.png "gaj-dotscreen サンプル画像3")
 
 ## ライセンス
 本プロジェクトはMITライセンスの下でライセンスされています。詳細は LICENSE.txt ファイルを参照してください。  
