@@ -3,7 +3,7 @@ gaj-dotscreen-for-ray は、ray-mmd 用のスクリーンキャプチャONで表
 ray-mmd ではスクリーンキャプチャを表示するのは Rectangle Light の LED Light と DummyScreen を使用します。gaj-dotscreen-for-ray では、それらの代わりに同梱のファイルを使用します。
 
 - サンプル画像　左：LED Light 表示。右：LED-Dot 表示。  
-![gaj-dotscreen サンプル画像](./images/gaj-dot_screen_for-ray-sample.png "gaj-dotscreen サンプル画像")
+![gaj-dotscreen サンプル画像](./images/gaj-dotscreen-for-ray-sample.png "gaj-dotscreen サンプル画像")
 
 ## 動作確認環境
 Windows11 26H2 , MikuMikuDance Ver.9.32 , MikuMikuEffect Ver.0.37
